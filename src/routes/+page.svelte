@@ -1,3 +1,12 @@
+<!--
+	Homepage Route (`src/routes/+page.svelte`)
+
+	SEO & LCP Strategy:
+	- Injects `WebSite` + `Person` JSON-LD structured data for rich search snippets.
+	- Preloads the above-the-fold hero portrait (`/developer_portrait.webp`) with
+	  `fetchpriority="high"` in `<svelte:head>` so the browser fetches the LCP image
+	  in parallel with CSS/JS instead of waiting for DOM layout discovery.
+-->
 <script lang="ts">
 	import Home from '$lib/components/pages/home/Home.svelte';
 	import SEO from '$lib/components/global/SEO.svelte';
@@ -44,6 +53,17 @@
 	];
 </script>
 
+<svelte:head>
+	<!-- Preload the homepage LCP hero portrait at highest network priority -->
+	<link
+		rel="preload"
+		as="image"
+		href="/developer_portrait.webp"
+		type="image/webp"
+		fetchpriority="high"
+	/>
+</svelte:head>
+
 <SEO
 	title="Boitumelo Tubabwene | Software Developer Portfolio"
 	description="Portfolio of Boitumelo Tubabwene, a software developer in Botswana specializing in Flutter mobile apps, SvelteKit web solutions, Python APIs, and SQL databases."
@@ -52,4 +72,3 @@
 />
 
 <Home />
-

@@ -1,3 +1,10 @@
+<!--
+	Footer Quick Consultation Form (`FooterForm.svelte`)
+
+	Provides a low-friction lead capture form at the bottom of every page.
+	Uses `<h2>` for clean document heading hierarchy inside `<footer>` and
+	explicit `autocomplete` attributes for fast form completion on mobile.
+-->
 <script lang="ts">
 	import Button from '$lib/components/global/ui/Button.svelte';
 	import { Send } from '@lucide/svelte';
@@ -13,16 +20,20 @@
 			>
 				Quick Consultation
 			</span>
-			<h3 class="text-foreground text-2xl font-extrabold tracking-tight md:text-3xl">
+			<h2 class="text-foreground text-2xl font-extrabold tracking-tight md:text-3xl">
 				Start Your Web or Mobile Project Today
-			</h3>
+			</h2>
 			<p class="text-muted-foreground text-sm">
 				Fill out the quick form below and receive a detailed project proposal within 24 hours.
 			</p>
 		</div>
 
 		{#if formSubmitted}
-			<div class="bg-primary/10 text-primary border-primary/20 rounded-xl border p-6 font-bold">
+			<div
+				role="status"
+				aria-live="polite"
+				class="bg-primary/10 text-primary border-primary/20 rounded-xl border p-6 font-bold"
+			>
 				Thank you! Your project request has been submitted successfully.
 			</div>
 		{:else}
@@ -48,8 +59,7 @@
 					</div>
 
 					<div class="space-y-1.5">
-						<label for="footer-email" class="text-foreground text-xs font-bold">Email Address</label
-						>
+						<label for="footer-email" class="text-foreground text-xs font-bold">Email Address</label>
 						<input
 							type="email"
 							id="footer-email"

@@ -1,3 +1,12 @@
+<!--
+	Contact Page Route (`src/routes/contact/+page.svelte`)
+
+	Accessibility & Performance Notes:
+	- Uses `role="status"` and `aria-live="polite"` on the submission confirmation
+	  state so screen readers announce successful form submission immediately.
+	- Defers below-the-fold FAQ section layout/paint via `.cv-auto`.
+	- Explicit `autocomplete` hints enable fast browser autofill on desktop & mobile.
+-->
 <script lang="ts">
 	import SEO from '$lib/components/global/SEO.svelte';
 	import Button from '$lib/components/global/ui/Button.svelte';
@@ -23,7 +32,7 @@
 		setTimeout(() => {
 			isSubmitting = false;
 			formSubmitted = true;
-		}, 800);
+		}, 400);
 	}
 
 	const contactJsonLd = [
@@ -49,7 +58,7 @@
 	jsonLd={contactJsonLd}
 />
 
-<!-- Shared Circuit-Animated Hero -->
+<!-- Shared Viewport-Aware Circuit Hero -->
 <HeroComponent
 	badge="Get In Touch • Boitumelo Tubabwene"
 	title={{ heading: "Let's", subheading: 'Connect' }}
@@ -88,6 +97,7 @@
 								</a>
 							</div>
 						</div>
+
 						<div class="flex items-start space-x-4">
 							<div
 								class="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
@@ -144,7 +154,12 @@
 			<div class="lg:col-span-7">
 				<div class="bg-card border-border rounded-2xl border p-8 shadow-sm md:p-10">
 					{#if formSubmitted}
-						<div class="space-y-4 py-12 text-center" in:fly={{ y: 15, duration: 300 }}>
+						<div
+							role="status"
+							aria-live="polite"
+							class="space-y-4 py-12 text-center"
+							in:fly={{ y: 12, duration: 250 }}
+						>
 							<div
 								class="bg-primary/10 text-primary mx-auto flex h-16 w-16 items-center justify-center rounded-full"
 							>
@@ -245,8 +260,8 @@
 			</div>
 		</div>
 
-		<!-- FAQ Section -->
-		<div class="mx-auto max-w-4xl pt-8">
+		<!-- Below-the-Fold FAQ Accordion Section -->
+		<div class="cv-auto mx-auto max-w-4xl pt-8">
 			<div class="mb-12 text-center">
 				<h2 class="text-foreground mb-4 text-3xl font-bold">Frequently Asked Questions</h2>
 				<p class="text-muted-foreground">Common questions about working with Boitumelo.</p>

@@ -1,12 +1,22 @@
+<!--
+	Project Case Study Detail Route (`src/routes/projects/[id]/+page.svelte`)
+
+	Web Vitals & Layout Fixes:
+	- Preloads the primary desktop showcase image in `<svelte:head>` with
+	  `fetchpriority="high"` to accelerate LCP on direct case-study visits.
+	- Supplies explicit `width`/`height` attributes and `object-cover object-top`
+	  on desktop & mobile screenshots for zero CLS and clean top-edge framing.
+	- Fixed inline `<a>` wrappers in the sidebar (`block w-full`) so full-width
+	  buttons stack cleanly with `space-y-3`.
+	- Removed unused `Code2` import and artificial entrance `in:fly` delay.
+-->
 <script lang="ts">
 	import { page } from '$app/state';
 	import SEO from '$lib/components/global/SEO.svelte';
 	import Button from '$lib/components/global/ui/Button.svelte';
 	import { SITE_URL } from '$lib/constants/site';
-	import { ArrowLeft, ExternalLink, CheckCircle2, Code2 } from '@lucide/svelte';
+	import { ArrowLeft, ExternalLink, CheckCircle2 } from '@lucide/svelte';
 	import { SiGithub } from '@icons-pack/svelte-simple-icons';
-	import { fly } from 'svelte/transition';
-
 	import { projects } from '$lib/data/projects';
 
 	const projectId = $derived(page.params.id);
@@ -24,6 +34,11 @@
 	});
 </script>
 
+<svelte:head>
+	<!-- Preload the primary case study screenshot to improve LCP -->
+	<link rel="preload" as="image" href={project.image} fetchpriority="high" />
+</svelte:head>
+
 <SEO
 	title={`${project.title} Case Study | BoituMedia`}
 	description={project.description}
@@ -37,7 +52,7 @@
 	jsonLd={projectJsonLd}
 />
 
-<section class="bg-background py-16 md:py-24">
+<section class="bg-background py-14 md:py-20">
 	<div class="container mx-auto max-w-5xl px-6">
 		<a
 			href="/projects"
@@ -47,7 +62,8 @@
 			<span>Back to all projects</span>
 		</a>
 
-		<div class="space-y-8" in:fly={{ y: 20, duration: 400 }}>
+		<div class="space-y-8">
+			<!-- Case Study Title & Summary -->
 			<div>
 				<div class="mb-4 flex flex-wrap gap-2">
 					{#each project.tags as tag (tag)}
@@ -66,7 +82,7 @@
 				</p>
 			</div>
 
-			<!-- Project Hero Image(s) -->
+			<!-- Project Showcase Screenshots (LCP desktop view + lazy mobile view) -->
 			<div class="grid gap-4 {project.mobileImage ? 'md:grid-cols-3' : 'grid-cols-1'}">
 				<div
 					class="border-border bg-card relative overflow-hidden rounded-2xl border shadow-lg {project.mobileImage
@@ -76,10 +92,12 @@
 					<img
 						src={project.image}
 						alt={`${project.title} Desktop View`}
+						width={project.imageWidth}
+						height={project.imageHeight}
 						loading="eager"
 						decoding="async"
 						fetchpriority="high"
-						class="h-80 w-full object-cover md:h-[420px]"
+						class="h-80 w-full object-cover object-top md:h-[420px]"
 					/>
 				</div>
 				{#if project.mobileImage}
@@ -87,15 +105,17 @@
 						<img
 							src={project.mobileImage}
 							alt={`${project.title} Mobile View`}
+							width={project.mobileImageWidth}
+							height={project.mobileImageHeight}
 							loading="lazy"
 							decoding="async"
-							class="h-80 w-full object-cover md:h-[420px]"
+							class="h-80 w-full object-cover object-top md:h-[420px]"
 						/>
 					</div>
 				{/if}
 			</div>
 
-			<!-- Project Details Grid -->
+			<!-- Narrative & Technical Sidebar Grid -->
 			<div class="grid gap-12 pt-8 lg:grid-cols-12">
 				<div class="space-y-8 lg:col-span-8">
 					<div class="space-y-4">
@@ -121,14 +141,15 @@
 					</div>
 
 					<div class="bg-primary/5 border-primary/20 space-y-2 rounded-2xl border p-6">
-						<h3 class="text-primary text-lg font-bold">Results & Impact</h3>
+						<h2 class="text-primary text-lg font-bold">Results & Impact</h2>
 						<p class="text-foreground text-sm leading-relaxed">{project.results}</p>
 					</div>
 				</div>
 
-				<div class="space-y-6 lg:col-span-4">
-					<div class="bg-card border-border space-y-6 rounded-2xl border p-6 shadow-sm">
-						<h3 class="text-foreground text-lg font-bold">Technologies Used</h3>
+				<!-- Sticky Technology & Action Links Sidebar -->
+				<aside class="space-y-6 lg:col-span-4">
+					<div class="bg-card border-border space-y-6 rounded-2xl border p-6 shadow-sm lg:sticky lg:top-24">
+						<h2 class="text-foreground text-lg font-bold">Technologies Used</h2>
 						<div class="flex flex-wrap gap-2">
 							{#each project.technologies as tech (tech)}
 								<span
@@ -139,14 +160,27 @@
 							{/each}
 						</div>
 
+						<!-- Block-level anchors ensure full-width buttons stack cleanly -->
 						<div class="border-border space-y-3 border-t pt-4">
-							<a href={project.liveLink} target="_blank" rel="noopener noreferrer" class="w-full">
-								<Button size="lg" class="flex w-full items-center justify-center space-x-2">
-									<span>View Live Project</span>
-									<ExternalLink size={16} />
-								</Button>
-							</a>
-							<a href={project.githubLink} target="_blank" rel="noopener noreferrer" class="w-full">
+							{#if project.liveLink}
+								<a
+									href={project.liveLink}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="block w-full"
+								>
+									<Button size="lg" class="flex w-full items-center justify-center space-x-2">
+										<span>View Live Project</span>
+										<ExternalLink size={16} />
+									</Button>
+								</a>
+							{/if}
+							<a
+								href={project.githubLink}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="block w-full"
+							>
 								<Button
 									variant="secondary"
 									size="lg"
@@ -158,7 +192,7 @@
 							</a>
 						</div>
 					</div>
-				</div>
+				</aside>
 			</div>
 		</div>
 	</div>

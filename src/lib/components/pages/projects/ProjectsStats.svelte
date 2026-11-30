@@ -1,3 +1,11 @@
+<!--
+	Projects Impact Statistics Section (`ProjectsStats.svelte`)
+
+	Layout & Web Vitals Optimizations:
+	- Uses `.cv-auto` (`content-visibility: auto`) to defer off-screen layout/paint.
+	- Applies `tabular-nums` on the animated metric container so digit widths remain
+	  constant throughout `CountUp`, eliminating horizontal micro-jitter (zero CLS).
+-->
 <script lang="ts">
 	import { inview } from 'svelte-inview';
 	import CountUp from './CountUp.svelte';
@@ -47,7 +55,7 @@
 	}
 </script>
 
-<section class="bg-muted/20 border-border/50 border-t py-20">
+<section class="cv-auto bg-muted/20 border-border/50 border-t py-20">
 	<div class="container mx-auto px-6">
 		<div class="mx-auto mb-16 max-w-3xl text-center">
 			<span
@@ -68,7 +76,7 @@
 				<div
 					use:inview={{ rootMargin: '0px 0px -50px 0px', unobserveOnEnter: true }}
 					oninview_change={({ detail }) => handleInView(index, detail.inView)}
-					class="bg-card border-border hover:border-primary/50 flex flex-col items-center space-y-4 rounded-2xl border p-8 text-center shadow-sm transition-all hover:-translate-y-1"
+					class="bg-card border-border hover:border-primary/50 flex flex-col items-center space-y-4 rounded-2xl border p-8 text-center shadow-sm transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-md"
 				>
 					<div
 						class="bg-primary/10 text-primary flex h-14 w-14 items-center justify-center rounded-2xl"
@@ -76,10 +84,10 @@
 						<stat.icon size={28} />
 					</div>
 
-					<div class="text-foreground text-4xl font-black tracking-tight md:text-5xl">
+					<!-- `tabular-nums` locks digit widths during CountUp to prevent horizontal jitter -->
+					<div class="text-foreground text-4xl font-black tracking-tight tabular-nums md:text-5xl">
 						{#if inViewStats[index]}
-							<CountUp end={stat.value} duration={2000} />
-							<span>{stat.suffix}</span>
+							<CountUp end={stat.value} duration={1600} /><span>{stat.suffix}</span>
 						{:else}
 							<span>0{stat.suffix}</span>
 						{/if}

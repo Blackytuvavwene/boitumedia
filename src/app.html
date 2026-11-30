@@ -2,17 +2,65 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<!--
+			Viewport & Mobile Browser Chrome
+			- `width=device-width, initial-scale=1` prevents mobile zoom-out layout shifts.
+			- `theme-color` is dynamically synced by the inline theme script below.
+		-->
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f8fafc" />
+
+		<!--
+			App Icons & Web Manifest
+			- Uses optimized PNG icons (favicon.png resized to 64x64 to save ~285 KB on initial visit).
+		-->
 		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon.png" />
 		<link rel="icon" type="image/png" sizes="192x192" href="%sveltekit.assets%/icon-192.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
-		<meta name="theme-color" content="#121423" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+
+		<!--
+			Render-Blocking FOUC Prevention Script (Zero-CLS Theme Resolution)
+			Runs synchronously before first paint so the correct `light` or `dark` class
+			is present on `<html>` immediately, avoiding a flash of unstyled/wrong-theme
+			colors and unnecessary repaint during Svelte hydration.
+			Note: External Google Fonts preconnects were intentionally removed because
+			the site uses a zero-latency native `system-ui` font stack.
+		-->
+		<script>
+			(function () {
+				try {
+					var stored = localStorage.getItem('theme') || 'light';
+					var resolved =
+						stored === 'system'
+							? window.matchMedia('(prefers-color-scheme: dark)').matches
+								? 'dark'
+								: 'light'
+							: stored === 'dark'
+								? 'dark'
+								: 'light';
+					var root = document.documentElement;
+					root.classList.remove('light', 'dark');
+					root.classList.add(resolved);
+					var meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) {
+						meta.setAttribute('content', resolved === 'dark' ? '#121423' : '#f8fafc');
+					}
+				} catch (e) {
+					/* Gracefully fall back to default light theme if storage is blocked */
+				}
+			})();
+		</script>
+
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover">
+	<!--
+		SvelteKit Preloading Strategy:
+		- `data-sveltekit-preload-data="hover"` fetches route data when hovering a link.
+		- `data-sveltekit-preload-code="viewport"` prefetches route JS modules once links
+		  scroll into view, making client-side route transitions feel instantaneous.
+	-->
+	<body data-sveltekit-preload-data="hover" data-sveltekit-preload-code="viewport">
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

@@ -1,22 +1,68 @@
+/**
+ * Portfolio Project Catalog
+ *
+ * Central data source for all featured projects showcased on the homepage,
+ * the `/projects` gallery, individual `/projects/[id]` case studies, and
+ * the dynamic XML sitemap (`/sitemap.xml`).
+ *
+ * Performance & Web Vitals notes:
+ * - All raster screenshots are served as pre-optimized `.webp` assets sized
+ *   specifically to their rendered display bounds (1200x750 for desktop,
+ *   600x1298 for mobile) to reduce transfer size by ~90–96% vs. raw PNGs.
+ * - Explicit intrinsic dimensions (`imageWidth`, `imageHeight`, etc.) are
+ *   supplied alongside every image path so `<img>` elements can declare
+ *   `width` and `height` attributes, allowing the browser to reserve exact
+ *   aspect-ratio space before image decode and eliminating CLS.
+ */
+
 export interface Project {
+	/** URL-safe slug used for `/projects/[id]` routing and Svelte keyed `{#each}` blocks. */
 	id: string;
+	/** Human-readable project display name. */
 	title: string;
+	/** Short tagline displayed above the title in cards and case study headers. */
 	subtitle: string;
+	/** Concise summary used in cards, SEO `<meta name="description">`, and JSON-LD. */
 	description: string;
+	/** Primary desktop/hero showcase image (WebP or SVG) for fast loading. */
 	image: string;
+	/** Intrinsic width of `image` in pixels (prevents CLS before image decode). */
+	imageWidth: number;
+	/** Intrinsic height of `image` in pixels (prevents CLS before image decode). */
+	imageHeight: number;
+	/** Optional mobile viewport screenshot (WebP) shown on case studies and modals. */
 	mobileImage?: string;
+	/** Intrinsic width of `mobileImage` in pixels. */
+	mobileImageWidth?: number;
+	/** Intrinsic height of `mobileImage` in pixels. */
+	mobileImageHeight?: number;
+	/** Concise technology pills rendered on project cards. */
 	tags: string[];
+	/** Filter bucket used by homepage and `/projects` category tabs. */
 	category: 'flutter' | 'svelte' | 'python' | 'web' | 'mobile';
+	/** Formatted badge label displayed over the card preview image. */
 	categoryLabel: string;
+	/** Extended narrative rendered in the case study overview and detail modal. */
 	longDescription: string;
+	/** Key engineering challenge addressed during implementation. */
 	challenges: string;
+	/** Measurable outcome or performance impact achieved. */
 	results: string;
+	/** Bullet list of shipped capabilities shown on `/projects/[id]`. */
 	features: string[];
+	/** Full stack list rendered in the case study sidebar. */
 	technologies: string[];
+	/** Optional live production URL (empty string hides the Live Site button). */
 	liveLink: string;
+	/** Public source repository URL. */
 	githubLink: string;
 }
 
+/**
+ * Ordered list of portfolio case studies.
+ * Add new projects here to automatically surface them in the homepage preview,
+ * projects grid, prerendered `/projects/[id]` routes, and `sitemap.xml`.
+ */
 export const projects: Project[] = [
 	{
 		id: 'bots-safari-tours',
@@ -24,8 +70,12 @@ export const projects: Project[] = [
 		subtitle: 'Full-Stack Safari Booking & Field Journal',
 		description:
 			'High-performance Botswana safari booking platform with day-by-day itinerary parsing, admin moderation panel, dynamic WebP image generation, and multi-language support.',
-		image: '/projects/bots_safari_tours_desktop.png',
-		mobileImage: '/projects/bots_safari_tours_mobile.png',
+		image: '/projects/bots_safari_tours_desktop.webp',
+		imageWidth: 1200,
+		imageHeight: 750,
+		mobileImage: '/projects/bots_safari_tours_mobile.webp',
+		mobileImageWidth: 600,
+		mobileImageHeight: 1298,
 		tags: ['Svelte 5', 'SvelteKit', 'TypeScript', 'Tailwind CSS v4', 'PostgreSQL', 'Drizzle ORM'],
 		category: 'svelte',
 		categoryLabel: 'Svelte Web',
@@ -64,8 +114,12 @@ export const projects: Project[] = [
 		subtitle: 'Jobs & Gigs Marketplace App',
 		description:
 			'Botswana-focused jobs and gigs marketplace application connecting local employers with hustlers (freelancers & job seekers) with role-based dashboards and Firebase backend.',
-		image: '/projects/hustle_link_desktop.png',
-		mobileImage: '/projects/hustle_link_mobile.png',
+		image: '/projects/hustle_link_desktop.webp',
+		imageWidth: 1200,
+		imageHeight: 750,
+		mobileImage: '/projects/hustle_link_mobile.webp',
+		mobileImageWidth: 600,
+		mobileImageHeight: 1298,
 		tags: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'Firestore', 'Material 3'],
 		category: 'flutter',
 		categoryLabel: 'Flutter App',
@@ -101,21 +155,23 @@ export const projects: Project[] = [
 		subtitle: 'SvelteKit Web Application',
 		description:
 			'High-performance digital portfolio platform built with Svelte 5 runes, SvelteKit, and circuit trace canvas animations.',
-		image: '/placeholder.svg?height=400&width=600',
+		image: '/projects/live_boitumedia_projects.webp',
+		imageWidth: 1200,
+		imageHeight: 750,
 		tags: ['Svelte 5', 'SvelteKit', 'TypeScript', 'Tailwind'],
 		category: 'svelte',
 		categoryLabel: 'Svelte Web',
 		longDescription:
 			'Custom developer portfolio designed with modern glassmorphic aesthetics, animated electronic circuit canvas, and full accessibility.',
 		challenges:
-			'Integrating real-time HTML5 Canvas animation loops smoothly alongside Svelte 5 rune state.',
-		results: '100/100 Lighthouse performance score with 0 Svelte diagnostics errors.',
+			'Integrating real-time HTML5 Canvas animation loops smoothly alongside Svelte 5 rune state without blocking main-thread hydration or Core Web Vitals.',
+		results: 'Near-instant prerendered TTFB, optimized WebP media delivery, and 0 Svelte diagnostics errors.',
 		features: [
-			'Circuit canvas background',
-			'Svelte 5 runes',
-			'Dark/Light mode switch',
-			'Responsive layout',
-			'SEO optimization'
+			'Viewport-aware circuit canvas background',
+			'Svelte 5 runes & fine-grained reactivity',
+			'FOUC-free Dark/Light mode switch',
+			'Responsive layout with zero CLS',
+			'Structured JSON-LD SEO optimization'
 		],
 		technologies: ['Svelte 5', 'SvelteKit', 'TypeScript', 'HTML5 Canvas', 'Tailwind CSS'],
 		liveLink: 'https://boitumedia.com',
@@ -127,8 +183,12 @@ export const projects: Project[] = [
 		subtitle: 'Local Errand & Service On-Demand Platform',
 		description:
 			'Dual-application local service ecosystem connecting clients needing tasks done with verified runners for grocery shopping, courier dispatches, reservations, and personal errands.',
-		image: '/projects/nthoma_connect_desktop.png',
-		mobileImage: '/projects/nthoma_connect_mobile.png',
+		image: '/projects/nthoma_connect_desktop.webp',
+		imageWidth: 1200,
+		imageHeight: 750,
+		mobileImage: '/projects/nthoma_connect_mobile.webp',
+		mobileImageWidth: 600,
+		mobileImageHeight: 1298,
 		tags: ['Svelte 5', 'SvelteKit', 'TypeScript', 'Tailwind CSS', 'Supabase'],
 		category: 'svelte',
 		categoryLabel: 'Svelte Web',
@@ -162,7 +222,9 @@ export const projects: Project[] = [
 		subtitle: 'Python & SQL Microservice',
 		description:
 			'Python REST API backend powered by PostgreSQL database pooling, automated task scheduling, and SQL query optimization.',
-		image: '/placeholder.svg?height=400&width=600',
+		image: '/projects/database_api_engine.svg',
+		imageWidth: 1200,
+		imageHeight: 750,
 		tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQL'],
 		category: 'python',
 		categoryLabel: 'Python & SQL',

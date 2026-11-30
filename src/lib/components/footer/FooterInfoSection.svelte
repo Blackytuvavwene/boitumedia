@@ -1,3 +1,11 @@
+<!--
+	Footer Brand & Sitemap Navigation Columns (`FooterInfoSection.svelte`)
+
+	Performance & Accessibility notes:
+	- Brand icon uses lazy-loaded WebP (`/logo-icon.webp`) with explicit `width`/`height`
+	  so it never competes with above-the-fold network requests.
+	- Uses `<h3>` headings under the footer's `<h2>` to maintain sequential heading order.
+-->
 <script lang="ts">
 	import { SiGithub, SiFacebook, SiX, SiWhatsapp } from '@icons-pack/svelte-simple-icons';
 	import { Code, Compass, LifeBuoy } from '@lucide/svelte';
@@ -43,13 +51,16 @@
 
 <section class="container mx-auto px-6 py-12">
 	<div class="grid grid-cols-1 gap-10 md:grid-cols-4">
+		<!-- Brand Summary & Social Matrix -->
 		<div class="col-span-1 space-y-4">
 			<a href="/" class="group inline-flex items-center space-x-2.5">
 				<img
-					src="/logo-icon.png"
+					src="/logo-icon.webp"
 					alt="BoituMedia Logo"
 					width="28"
 					height="28"
+					loading="lazy"
+					decoding="async"
 					class="h-7 w-7 object-contain transition-transform group-hover:scale-105"
 				/>
 				<span class="text-foreground text-xl font-black tracking-tight">
@@ -57,7 +68,8 @@
 				</span>
 			</a>
 			<p class="text-muted-foreground text-sm leading-relaxed">
-				Software & web development by Boitumelo Tubabwene in Botswana. Crafting mobile apps and web platforms with Flutter, SvelteKit, Python, and SQL.
+				Software & web development by Boitumelo Tubabwene in Botswana. Crafting mobile apps and web
+				platforms with Flutter, SvelteKit, Python, and SQL.
 			</p>
 			<div class="flex space-x-3 pt-2">
 				{#each socialLinks as link (link.name)}
@@ -74,12 +86,13 @@
 			</div>
 		</div>
 
+		<!-- Navigation & Capability Link Columns -->
 		{#each moreInfo as section (section.title)}
 			<div class="space-y-4">
-				<h4 class="text-foreground flex items-center space-x-2 text-base font-bold">
+				<h3 class="text-foreground flex items-center space-x-2 text-base font-bold">
 					<section.icon size={18} class="text-primary" />
 					<span>{section.title}</span>
-				</h4>
+				</h3>
 				<ul class="space-y-2.5">
 					{#each section.links as link (link.title)}
 						<li>

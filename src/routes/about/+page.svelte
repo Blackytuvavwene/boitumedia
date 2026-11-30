@@ -1,20 +1,18 @@
+<!--
+	About Page Route (`src/routes/about/+page.svelte`)
+
+	Performance & Cleanliness Improvements:
+	- Removed 3 unused Lucide icon imports (`ShieldCheck`, `Cpu`, `Layers`) and
+	  the unused `svelte/transition` import to slim down the route JS chunk.
+	- Renders bio & core tech stack cards immediately without staggered JS entrance
+	  delays so above/near-fold content paints cleanly on navigation.
+-->
 <script lang="ts">
 	import SEO from '$lib/components/global/SEO.svelte';
 	import Button from '$lib/components/global/ui/Button.svelte';
 	import HeroComponent from '$lib/components/global/ui/HeroComponent.svelte';
 	import { SITE_URL } from '$lib/constants/site';
-	import {
-		Code,
-		Smartphone,
-		Database,
-		Terminal,
-		ShieldCheck,
-		Award,
-		GraduationCap,
-		Cpu,
-		Layers
-	} from '@lucide/svelte';
-	import { fly } from 'svelte/transition';
+	import { Code, Smartphone, Database, Terminal, Award, GraduationCap } from '@lucide/svelte';
 
 	const skills = [
 		{
@@ -86,7 +84,7 @@
 	jsonLd={aboutJsonLd}
 />
 
-<!-- Shared Circuit-Animated Hero -->
+<!-- Shared Viewport-Aware Circuit Hero -->
 <HeroComponent
 	badge="Self-Taught Developer • Botswana"
 	title={{ heading: 'About', subheading: 'Boitumelo Tubabwene' }}
@@ -96,9 +94,9 @@
 
 <section class="bg-background py-16">
 	<div class="container mx-auto max-w-5xl px-6">
-		<!-- Bio Story Section -->
+		<!-- Bio Story & Certification Grid -->
 		<div class="mb-20 grid items-center gap-12 md:grid-cols-12">
-			<div class="md:col-span-7" in:fly={{ y: 20, duration: 400 }}>
+			<div class="md:col-span-7">
 				<div
 					class="text-primary mb-3 inline-flex items-center space-x-2 text-xs font-semibold tracking-wider uppercase"
 				>
@@ -132,12 +130,13 @@
 				</div>
 			</div>
 
-			<!-- Google IT Support Card -->
+			<!-- Google IT Support Highlight Card -->
 			<div class="md:col-span-5">
 				<div
 					class="from-primary/10 via-card to-secondary/10 border-primary/30 relative overflow-hidden rounded-3xl border bg-gradient-to-br p-8 shadow-lg"
 				>
 					<div
+						aria-hidden="true"
 						class="bg-primary/10 pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 rounded-full blur-2xl"
 					></div>
 					<div
@@ -159,8 +158,8 @@
 			</div>
 		</div>
 
-		<!-- Skills & Technologies -->
-		<div class="mb-20">
+		<!-- Core Tech Stack Cards -->
+		<div class="cv-auto mb-20">
 			<div class="mx-auto mb-12 max-w-2xl text-center">
 				<h2 class="text-foreground mb-3 text-3xl font-bold">Core Tech Stack</h2>
 				<p class="text-muted-foreground">
@@ -169,10 +168,9 @@
 			</div>
 
 			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-				{#each skills as item, idx (item.title)}
+				{#each skills as item (item.title)}
 					<div
-						class="bg-card border-border hover:border-primary/50 flex flex-col items-start rounded-2xl border p-6 shadow-sm transition-all hover:-translate-y-1"
-						in:fly={{ y: 25, duration: 400, delay: idx * 80 }}
+						class="bg-card border-border hover:border-primary/50 flex flex-col items-start rounded-2xl border p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-md"
 					>
 						<div
 							class="bg-primary/10 text-primary mb-5 flex h-12 w-12 items-center justify-center rounded-xl"
@@ -186,9 +184,9 @@
 			</div>
 		</div>
 
-		<!-- Call to Action -->
+		<!-- Collaboration CTA Banner -->
 		<div
-			class="bg-card border-border mx-auto max-w-4xl rounded-3xl border p-10 text-center shadow-md md:p-12"
+			class="cv-auto bg-card border-border mx-auto max-w-4xl rounded-3xl border p-10 text-center shadow-md md:p-12"
 		>
 			<h2 class="text-foreground mb-4 text-2xl font-bold md:text-4xl">
 				Interested in Collaborating?

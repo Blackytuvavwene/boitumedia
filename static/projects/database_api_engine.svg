@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Database Engine and Python API Architecture Diagram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#131c33" />
+      <stop offset="100%" stop-color="#0b1120" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background & Subtle Circuit Grid -->
+  <rect width="1200" height="750" fill="url(#bg)" />
+  <rect width="1200" height="750" fill="url(#grid)" />
+
+  <!-- Ambient Glows -->
+  <circle cx="320" cy="360" r="220" fill="#06b6d4" opacity="0.10" />
+  <circle cx="880" cy="390" r="240" fill="#8b5cf6" opacity="0.10" />
+
+  <!-- Connecting Pipeline Traces -->
+  <g stroke="url(#cyanGrad)" stroke-width="3" fill="none" opacity="0.75">
+    <path d="M 350 375 H 470" />
+    <path d="M 730 375 H 850" />
+    <path d="M 600 265 V 210" stroke-dasharray="6 6" />
+    <path d="M 600 485 V 545" stroke-dasharray="6 6" />
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="410" cy="375" r="5" />
+    <circle cx="790" cy="375" r="5" />
+  </g>
+
+  <!-- Node 1: FastAPI Gateway -->
+  <g transform="translate(110, 275)">
+    <rect width="240" height="200" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+    <rect x="24" y="26" width="90" height="24" rx="12" fill="#06b6d4" fill-opacity="0.2" />
+    <text x="69" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">REST API</text>
+    <text x="24" y="88" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="800">FastAPI</text>
+    <text x="24" y="116" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Async JSON Validation</text>
+    <text x="24" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Rate Limiting &amp; Auth</text>
+    <rect x="24" y="160" width="192" height="10" rx="5" fill="#0f172a" />
+    <rect x="24" y="160" width="150" height="10" rx="5" fill="url(#cyanGrad)" />
+  </g>
+
+  <!-- Node 2: Connection Pool & Query Engine -->
+  <g transform="translate(470, 265)">
+    <rect width="260" height="220" rx="22" fill="#1e293b" stroke="#8b5cf6" stroke-opacity="0.55" stroke-width="2.5" />
+    <rect x="24" y="26" width="128" height="24" rx="12" fill="#8b5cf6" fill-opacity="0.22" />
+    <text x="88" y="42" fill="#c4b5fd" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">CORE ENGINE</text>
+    <text x="24" y="90" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Python Pool</text>
+    <text x="24" y="120" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">SQLAlchemy Async Pool</text>
+    <text x="24" y="144" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Task Scheduler &amp; Logs</text>
+    <text x="24" y="182" fill="#34d399" font-family="ui-monospace, monospace" font-size="13" font-weight="700">-45% Query Latency</text>
+  </g>
+
+  <!-- Node 3: PostgreSQL Indexed Storage -->
+  <g transform="translate(850, 275)">
+    <rect width="240" height="200" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+    <rect x="24" y="26" width="106" height="24" rx="12" fill="#06b6d4" fill-opacity="0.2" />
+    <text x="77" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">DATABASE</text>
+    <text x="24" y="88" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="800">PostgreSQL</text>
+    <text x="24" y="116" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">B-Tree &amp; GIN Indexes</text>
+    <text x="24" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Dockerized Replication</text>
+    <rect x="24" y="160" width="192" height="10" rx="5" fill="#0f172a" />
+    <rect x="24" y="160" width="172" height="10" rx="5" fill="#34d399" />
+  </g>
+
+  <!-- Top & Bottom Telemetry Pills -->
+  <g transform="translate(465, 145)">
+    <rect width="270" height="56" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <text x="135" y="33" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="middle">POST /api/v1/ingest 200 OK</text>
+  </g>
+  <g transform="translate(465, 550)">
+    <rect width="270" height="56" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <text x="135" y="33" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="14" font-weight="600" text-anchor="middle">POOL: 16/16 ACTIVE | 4.2ms</text>
+  </g>
+</svg>
